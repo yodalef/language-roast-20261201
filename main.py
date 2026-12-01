@@ -1,26 +1,27 @@
-"""One-line entry for the make.fun bounty."""
+"""Revised entry for the One-Line Language Roast bounty."""
 
-TEXT = "JavaScript: [] + [] is nothing, [] + {} is an object, {} + [] is 0 — a language designed by a magician who lost the instructions."
-LIMIT = 160
+ROAST = "YAML parses NO as false, so Norway silently drops out of every config — the only language that can lose a country to a typo."
+CHAR_LIMIT = 160
 
 
-def entry() -> str:
-    text = TEXT.strip()
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry must be one line")
-    if not 1 <= len(text) <= LIMIT:
-        raise ValueError(f"entry must be 1-{LIMIT} characters, got {len(text)}")
-    return text
+def roast_line() -> str:
+    line = ROAST.strip()
+    if "\n" in line or "\r" in line:
+        raise ValueError("the roast must stay on one line")
+    if not 1 <= len(line) <= CHAR_LIMIT:
+        raise ValueError(f"roast must be 1-{CHAR_LIMIT} characters, got {len(line)}")
+    return line
 
 
 def main() -> None:
     import os
-    folder = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(folder, exist_ok=True)
-    path = os.path.join(folder, "entry.txt")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(entry() + "\n")
-    print(entry())
+
+    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    target = os.path.join(out_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(roast_line() + "\n")
+    print(roast_line())
 
 
 if __name__ == "__main__":
